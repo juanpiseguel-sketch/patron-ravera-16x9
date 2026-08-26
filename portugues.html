@@ -35,11 +35,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
 .dots i.on{opacity:1}
 .deck.dark .dots i{background:#fff;opacity:.28}
 .deck.dark .dots i.on{opacity:1}
+.cover{flex-direction:column;gap:5vh}
+.cover .fit{max-height:58vh}
+.langs{display:flex;gap:18px}
+.langs a{
+  min-width:168px;text-align:center;text-decoration:none;color:var(--ink);
+  border:1px solid var(--ink);padding:14px 22px;
+  font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.18em;
+}
+.langs a:hover,.langs a.on{background:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
 <div class="deck" id="deck">
-  <section class="slide on"><img class="fit" src="assets/logo.png" alt="El Patrón Ravera"></section>
+  <section class="slide cover on">
+    <img class="fit" src="assets/logo.png" alt="El Patrón Ravera">
+    <nav class="langs">
+      <a href="espanol.html">ESPAÑOL</a>
+      <a class="on" href="portugues.html">PORTUGUÊS</a>
+    </nav>
+  </section>
   <section class="slide ink"><img class="fit" src="assets/page02.jpg" alt=""></section>
   <section class="slide">
     <div class="copy" style="text-align:center;max-width:70vw">
@@ -52,7 +67,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
 
   <section class="slide split">
     <div class="copy">
-      <h1>O produtor</h1>
+      <h1>O dono da vinícola</h1>
       <p>Que rouba a terra daqueles que nela habitam, despojando-os de seu <em>pertencimento mais valioso</em>.</p>
     </div>
     <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster1.jpg"><source src="assets/video1.mp4" type="video/mp4"></video></div>
@@ -126,7 +141,7 @@ addEventListener('keydown',e=>{
   if(e.key==='f'||e.key==='F'){e.preventDefault();present();}
 });
 addEventListener('click',e=>{
-  if(e.target===btn) return;
+  if(e.target===btn || e.target.closest('.langs')) return;
   if(e.clientX>innerWidth/2) go(i+1); else go(i-1);
 });
 </script>
