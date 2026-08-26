@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Patrón Ravera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ead9c2;--ink:#1a1410}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0a0908;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
+.stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+.deck{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));position:relative;overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.slide.on{opacity:1;pointer-events:auto}
+.center{display:flex;align-items:center;justify-content:center}
+.center img{max-width:86%;max-height:86%;object-fit:contain}
+.full{background:#000}
+.full img{width:100%;height:100%;object-fit:contain;background:#000}
+.split{display:grid;grid-template-columns:1fr 1.05fr}
+.copy{display:flex;flex-direction:column;justify-content:center;padding:7% 8%}
+.kicker{font-family:Cinzel,serif;letter-spacing:.28em;font-size:clamp(11px,1.3vw,16px);margin-bottom:.6em}
+h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(28px,4.2vw,58px);line-height:1.05;margin-bottom:.45em}
+.rule{width:72px;height:1px;background:#1a1410;margin:0 0 1.1em}
+p{font-size:clamp(18px,2.15vw,30px);line-height:1.28;font-style:italic}
+em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04em}
+.media{background:#0a0908;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:1.2% 2%;font-family:Cinzel,serif;font-size:11px;letter-spacing:.18em;color:#3d3128;pointer-events:none}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#c4b09a;display:block}
+.dots i.on{background:#1a1410}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<section class="slide on center"><img src="assets/page01.jpg" alt="El Patrón Ravera"></section>
+<section class="slide full"><img src="assets/page02.jpg" alt="Linha"></section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">EL PATRÓN RAVERA</div>
+    <h1>Um vinho que roubamos uns dos outros.</h1>
+    <div class="rule"></div>
+    <p>Porque, nesta indústria, ninguém está a salvo: até a <em>uva</em> nós arrancamos da terra para transformá-la em <em>vinho</em>.</p>
+  </div>
+  <div class="media"><img src="assets/page04.jpg" alt=""></div>
+</section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">01</div>
+    <h1>O produtor</h1>
+    <div class="rule"></div>
+    <p>Que rouba a terra daqueles que nela habitam, despojando-os de seu <em>pertencimento mais valioso</em>.</p>
+  </div>
+  <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster1.jpg"><source src="assets/video1.mp4" type="video/mp4"></video></div>
+</section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">02</div>
+    <h1>O cliente</h1>
+    <div class="rule"></div>
+    <p>Que rouba o vinho do vendedor, negociando até <em>o último centavo</em>.</p>
+  </div>
+  <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster2.jpg"><source src="assets/video2.mp4" type="video/mp4"></video></div>
+</section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">03</div>
+    <h1>O vendedor</h1>
+    <div class="rule"></div>
+    <p>Que toma do enólogo o fruto de sua criação, <em>sua única arma para sobreviver</em>.</p>
+  </div>
+  <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster3.jpg"><source src="assets/video3.mp4" type="video/mp4"></video></div>
+</section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">04</div>
+    <h1>O enólogo</h1>
+    <div class="rule"></div>
+    <p>Que saqueia a mente do artista <em>para vestir sua garrafa</em>.</p>
+  </div>
+  <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster4.jpg"><source src="assets/video4.mp4" type="video/mp4"></video></div>
+</section>
+<section class="slide split">
+  <div class="copy">
+    <div class="kicker">05</div>
+    <h1>E o artista</h1>
+    <div class="rule"></div>
+    <p>Que mete a mão no bolso do produtor e toma seus lucros, fechando o círculo <em>e fazendo justiça</em>.</p>
+  </div>
+  <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster5.jpg"><source src="assets/video5.mp4" type="video/mp4"></video></div>
+</section>
+<section class="slide center"><img src="assets/page15.jpg" alt="Fecho"></section>
+
+<div class="hud"><span>EL PATRÓN RAVERA</span><span class="dots" id="dots"></span><span id="n"></span></div>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+slides.forEach(()=>dots.insertAdjacentHTML('beforeend','<i></i>'));
+let i=0;
+function go(n){
+  i=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>{
+    s.classList.toggle('on',k===i);
+    const v=s.querySelector('video');
+    if(v){ if(k===i) v.play().catch(()=>{}); else v.pause(); }
+  });
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('n').textContent=(i+1)+' / '+slides.length;
+}
+go(0);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(e.key==='Home') go(0);
+  if(e.key==='End') go(slides.length-1);
+  if(e.key==='f') document.documentElement.requestFullscreen?.();
+});
+addEventListener('click',e=>{ if(e.clientX>innerWidth/2) go(i+1); else go(i-1); });
+</script>
+</body>
+</html>
