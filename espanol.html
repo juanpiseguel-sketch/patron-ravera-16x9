@@ -9,16 +9,17 @@
 <style>
 :root{--bg:#ead9c2;--ink:#1a1410;--mute:#4a3b2e}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#0a0908;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
-.stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
-.deck{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));position:relative;overflow:hidden;background:var(--bg)}
+html,body{width:100%;height:100%;background:#000;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
+.stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:#000}
+.deck{width:100vw;height:100vh;position:relative;overflow:hidden;background:#000}
 .slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .55s ease}
 .slide.on{opacity:1;pointer-events:auto}
-.center{display:flex;align-items:center;justify-content:center}
+.center{display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.split{background:var(--bg)}
 .center img{max-width:86%;max-height:86%;object-fit:contain}
 .full{background:#000}
-.full img,.full video{width:100%;height:100%;object-fit:contain;background:#000}
-.split{display:grid;grid-template-columns:1fr 1.05fr}
+.full img,.full video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.split{display:grid;grid-template-columns:1fr 1.05fr;background:var(--bg)}
 .copy{display:flex;flex-direction:column;justify-content:center;padding:7% 8%;}
 .kicker{font-family:Cinzel,serif;letter-spacing:.28em;font-size:clamp(11px,1.3vw,16px);margin-bottom:.6em}
 h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(28px,4.2vw,58px);line-height:1.05;margin-bottom:.45em}
@@ -27,7 +28,9 @@ p{font-size:clamp(18px,2.15vw,30px);line-height:1.28;font-style:italic}
 em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04em}
 .media{background:#0a0908;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .media video,.media img{width:100%;height:100%;object-fit:cover}
-.hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:1.2% 2%;font-family:Cinzel,serif;font-size:11px;letter-spacing:.18em;color:#3d3128;pointer-events:none}
+.hud{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;font-family:Cinzel,serif;pointer-events:none;z-index:5}
+.present{position:fixed;right:22px;bottom:22px;z-index:20;border:1px solid #1a1410;background:#ead9c2;color:#1a1410;font-family:Cinzel,serif;letter-spacing:.14em;font-size:11px;padding:12px 16px;cursor:pointer}
+.present:hover{background:#1a1410;color:#ead9c2}
 .dots{display:flex;gap:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#c4b09a;display:block}
 .dots i.on{background:#1a1410}
@@ -49,8 +52,7 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide split">
   <div class="copy">
-    <div class="kicker">01</div>
-    <h1>El bodeguero</h1>
+        <h1>El bodeguero</h1>
     <div class="rule"></div>
     <p>Que le roba la tierra a quienes la habitan, despojándolos de su <em>pertenencia más valiosa</em>.</p>
   </div>
@@ -58,8 +60,7 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide split">
   <div class="copy">
-    <div class="kicker">02</div>
-    <h1>El cliente</h1>
+        <h1>El cliente</h1>
     <div class="rule"></div>
     <p>Que le roba el vino al vendedor, negociando hasta <em>el último centavo</em>.</p>
   </div>
@@ -67,8 +68,7 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide split">
   <div class="copy">
-    <div class="kicker">03</div>
-    <h1>El vendedor</h1>
+        <h1>El vendedor</h1>
     <div class="rule"></div>
     <p>Que le arrebata al enólogo el fruto de su creación, <em>su única arma para sobrevivir</em>.</p>
   </div>
@@ -76,8 +76,7 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide split">
   <div class="copy">
-    <div class="kicker">04</div>
-    <h1>El winemaker</h1>
+        <h1>El winemaker</h1>
     <div class="rule"></div>
     <p>Que saquea la cabeza del artista <em>para vestir su botella</em>.</p>
   </div>
@@ -85,8 +84,7 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide split">
   <div class="copy">
-    <div class="kicker">05</div>
-    <h1>Y el artista</h1>
+        <h1>Y el artista</h1>
     <div class="rule"></div>
     <p>Que hunde la mano en el bolsillo del bodeguero y toma sus ganancias, cerrando el círculo <em>y haciendo justicia</em>.</p>
   </div>
@@ -94,8 +92,9 @@ em{font-style:italic;font-weight:600;font-variant:small-caps;letter-spacing:.04e
 </section>
 <section class="slide center" data-bg="#ead9c2"><img src="assets/page15.jpg" alt="Cierre"></section>
 
-<div class="hud"><span>EL PATRÓN RAVERA</span><span class="dots" id="dots"></span><span id="n"></span></div>
+<div class="hud"><span class="dots" id="dots"></span></div>
 </div></div>
+<button class="present" id="present" type="button">PRESENTAR</button>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
@@ -109,17 +108,29 @@ function go(n){
     if(v){ if(k===i) v.play().catch(()=>{}); else v.pause(); }
   });
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-  document.getElementById('n').textContent=(i+1)+' / '+slides.length;
 }
 go(0);
+async function present(){
+  const el=document.documentElement;
+  if(!document.fullscreenElement) await el.requestFullscreen?.();
+  document.getElementById('present').hidden=true;
+}
+document.getElementById('present').addEventListener('click',e=>{e.stopPropagation();present();});
+document.addEventListener('fullscreenchange',()=>{
+  document.getElementById('present').hidden=!!document.fullscreenElement;
+});
 addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
   if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
   if(e.key==='Home') go(0);
   if(e.key==='End') go(slides.length-1);
-  if(e.key==='f') document.documentElement.requestFullscreen?.();
+  if(e.key==='f'||e.key==='F'){e.preventDefault();present();}
+  if(e.key==='Escape') document.getElementById('present').hidden=false;
 });
-addEventListener('click',e=>{ if(e.clientX>innerWidth/2) go(i+1); else go(i-1); });
+addEventListener('click',e=>{
+  if(e.target.id==='present') return;
+  if(e.clientX>innerWidth/2) go(i+1); else go(i-1);
+});
 </script>
 </body>
 </html>
