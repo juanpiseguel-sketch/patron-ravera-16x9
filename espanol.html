@@ -4,57 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Patrón Ravera</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
+:root{--paper:#e6d5bb;--ink:#1a1410}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#e9dcc6}
-.deck{width:100vw;height:100vh;position:relative;overflow:hidden;background:#e9dcc6}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
+.deck{width:100vw;height:100vh;position:relative;background:var(--paper)}
 .slide{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:4vh 4vw;
-  opacity:0;visibility:hidden;transition:opacity .4s ease;
+  opacity:0;visibility:hidden;transition:opacity .4s ease;background:var(--paper);
 }
 .slide.on{opacity:1;visibility:visible}
-.paper{background:#e9dcc6}
-.ink{background:#000}
-.slide img,.slide video{
-  display:block;max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;
-}
+.slide.ink{background:#000}
+.fit{max-width:92%;max-height:88%;width:auto;height:auto;object-fit:contain;display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.copy{display:flex;flex-direction:column;justify-content:center;padding:8vw;color:var(--ink)}
+.copy h1{font:700 clamp(32px,4.6vw,68px)/1.05 Cinzel,Georgia,serif;margin-bottom:.55em}
+.copy p{font:italic 500 clamp(18px,2.15vw,32px)/1.3 "Cormorant Garamond",Georgia,serif}
+.copy em{font-style:italic;font-weight:600}
+.media{background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .present{
   position:fixed;right:24px;bottom:24px;z-index:30;
-  border:1px solid #1a1410;background:#e9dcc6;color:#1a1410;
-  font:600 11px/1 Georgia,serif;letter-spacing:.18em;
-  padding:14px 18px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.16em;padding:14px 18px;cursor:pointer;
 }
-.present:hover{background:#1a1410;color:#e9dcc6}
-.dots{
-  position:absolute;left:0;right:0;bottom:16px;
-  display:flex;justify-content:center;gap:7px;z-index:10;pointer-events:none;
-}
+.present:hover{background:var(--ink);color:var(--paper)}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:7px;z-index:10;pointer-events:none}
 .dots i{width:5px;height:5px;border-radius:50%;background:#1a1410;opacity:.28}
 .dots i.on{opacity:1}
-.deck.dark{background:#000}
 .deck.dark .dots i{background:#fff;opacity:.28}
 .deck.dark .dots i.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="deck" id="deck">
-  <section class="slide paper on"><img src="assets/page01.jpg" alt=""></section>
-  <section class="slide ink"><img src="assets/page02.jpg" alt=""></section>
-  <section class="slide paper"><img src="assets/page03.jpg" alt=""></section>
-  <section class="slide paper"><img src="assets/page04.jpg" alt=""></section>
-  <section class="slide paper"><img src="assets/page05.jpg" alt=""></section>
-  <section class="slide ink"><video muted loop playsinline preload="auto" poster="assets/poster1.jpg"><source src="assets/video1.mp4" type="video/mp4"></video></section>
-  <section class="slide paper"><img src="assets/page07.jpg" alt=""></section>
-  <section class="slide ink"><video muted loop playsinline preload="auto" poster="assets/poster2.jpg"><source src="assets/video2.mp4" type="video/mp4"></video></section>
-  <section class="slide paper"><img src="assets/page09.jpg" alt=""></section>
-  <section class="slide ink"><video muted loop playsinline preload="auto" poster="assets/poster3.jpg"><source src="assets/video3.mp4" type="video/mp4"></video></section>
-  <section class="slide paper"><img src="assets/page11.jpg" alt=""></section>
-  <section class="slide ink"><video muted loop playsinline preload="auto" poster="assets/poster4.jpg"><source src="assets/video4.mp4" type="video/mp4"></video></section>
-  <section class="slide paper"><img src="assets/page13.jpg" alt=""></section>
-  <section class="slide ink"><video muted loop playsinline preload="auto" poster="assets/poster5.jpg"><source src="assets/video5.mp4" type="video/mp4"></video></section>
-  <section class="slide paper"><img src="assets/page15.jpg" alt=""></section>
+  <section class="slide on"><img class="fit" src="assets/page01.jpg" alt=""></section>
+  <section class="slide ink"><img class="fit" src="assets/page02.jpg" alt=""></section>
+  <section class="slide">
+    <div class="copy" style="text-align:center;max-width:70vw">
+      <h1>El Patrón Ravera</h1>
+      <p>Cuenta la historia de un vino que <em>nos robamos entre todos</em>.</p>
+      <p style="margin-top:1em">Porque en esta industria nadie está a salvo: hasta la uva se la arrebatamos a la tierra para convertirla en vino.</p>
+    </div>
+  </section>
+  <section class="slide"><img class="fit" src="assets/page04.jpg" alt=""></section>
+
+  <section class="slide split">
+    <div class="copy">
+      <h1>El bodeguero</h1>
+      <p>Que le roba la tierra a quienes la habitan, despojándolos de su <em>pertenencia más valiosa</em>.</p>
+    </div>
+    <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster1.jpg"><source src="assets/video1.mp4" type="video/mp4"></video></div>
+  </section>
+  <section class="slide split">
+    <div class="copy">
+      <h1>El cliente</h1>
+      <p>Que le roba el vino al vendedor, negociando hasta <em>el último centavo</em>.</p>
+    </div>
+    <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster2.jpg"><source src="assets/video2.mp4" type="video/mp4"></video></div>
+  </section>
+  <section class="slide split">
+    <div class="copy">
+      <h1>El vendedor</h1>
+      <p>Que le arrebata al enólogo el fruto de su creación, <em>su única arma para sobrevivir</em>.</p>
+    </div>
+    <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster3.jpg"><source src="assets/video3.mp4" type="video/mp4"></video></div>
+  </section>
+  <section class="slide split">
+    <div class="copy">
+      <h1>El winemaker</h1>
+      <p>Que saquea la cabeza del artista <em>para vestir su botella</em>.</p>
+    </div>
+    <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster4.jpg"><source src="assets/video4.mp4" type="video/mp4"></video></div>
+  </section>
+  <section class="slide split">
+    <div class="copy">
+      <h1>Y el artista</h1>
+      <p>Que hunde la mano en el bolsillo del bodeguero y toma sus ganancias, cerrando el círculo <em>y haciendo justicia</em>.</p>
+    </div>
+    <div class="media"><video muted loop playsinline preload="auto" poster="assets/poster5.jpg"><source src="assets/video5.mp4" type="video/mp4"></video></div>
+  </section>
+
+  <section class="slide"><img class="fit" src="assets/page15.jpg" alt=""></section>
   <div class="dots" id="dots"></div>
 </div>
 <button class="present" id="present" type="button">PRESENTAR</button>
@@ -74,8 +106,9 @@ function go(n){
     if(k===i) v.play().catch(()=>{});
     else { v.pause(); v.currentTime=0; }
   });
-  deck.classList.toggle('dark', slides[i].classList.contains('ink'));
-  document.body.style.background=slides[i].classList.contains('ink')?'#000':'#e9dcc6';
+  const dark=slides[i].classList.contains('ink');
+  deck.classList.toggle('dark', dark);
+  document.body.style.background=dark?'#000':'#e6d5bb';
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
 }
 go(0);
